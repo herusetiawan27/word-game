@@ -76,7 +76,7 @@ function doSubmit() {
   const result = submitWord(state, buffer);
   feedback = feedbackFor(result, state.exiled);
   if (result.ok) { sfx.accept(); buffer = ""; draw("pop"); }
-  else { sfx.refuse(); draw("shake"); }
+  else { sfx.refuse(); buffer = ""; draw("shake"); }
 }
 
 initKeyboard({
@@ -86,7 +86,6 @@ initKeyboard({
   // on-screen exiled tile is disabled.
   onLetter: (ch) => { if (buffer.length < 12) { buffer += ch; draw(); } },
   onBackspace: () => { buffer = buffer.slice(0, -1); draw(); },
-  onClear: () => { buffer = ""; draw(); },
   onEnter: doSubmit,
 });
 

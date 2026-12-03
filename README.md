@@ -12,10 +12,10 @@ A lipogram word game with a royal-court theme, built for make.fun.
 
 1. Each round one letter is **EXILED** — any word containing it is refused.
 2. Type a word of 3+ letters from the built-in dictionary (2,100+ words) and press **Enter** to bank it. Longer words and rarer letters score more (letter values 1–8, +5 length bonus at 6+ letters, +12 at 8+).
-3. Streaks raise your score multiplier (×2 at a 3-word streak, ×3 at 6, ×4 at 9+); every 5-word streak adds **+4 seconds**. A refused word resets your streak.
+3. Streaks raise your score multiplier (×2 at a 3-word streak, ×3 at 6, ×4 at 9+); every 5-word streak adds **+4 seconds**. A refused word resets your streak and clears what you typed.
 4. Three rounds — **E** is exiled first, then **A**, then **S** — and the clock shrinks each round (60s → 55s → 50s). After each round, see the high-value legal words that "got away", and at the end earn a court title from *Apprentice Page* to *Legend of the Exiled Court*.
 
-**Controls:** type on the keyboard or click the letter tiles · **Backspace** deletes · **Enter** banks the word · **Esc** clears. The exiled tile is slashed and disabled.
+**Controls:** type on the keyboard or click the letter tiles · **Backspace** deletes · **Enter** banks the word · a refused word clears itself, so you start fresh. The exiled tile is slashed and disabled.
 
 ## Run locally
 
