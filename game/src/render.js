@@ -21,9 +21,9 @@ export function feedbackFor(result, exiled) {
     case "exiled":
       return { text: `✗ '${result.word}' contains the exiled letter ${exiled}`, cls: "bad" };
     case "unknown":
-      return { text: `✗ Not in the dictionary`, cls: "bad" };
+      return { text: `✗ '${result.word}' is not in the dictionary`, cls: "bad" };
     case "repeat":
-      return { text: `✗ Already banked`, cls: "bad" };
+      return { text: `✗ '${result.word}' is already banked this round`, cls: "bad" };
     case "short":
       return { text: `✗ Too short — words need 3 or more letters`, cls: "bad" };
     default:
