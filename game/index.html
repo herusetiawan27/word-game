@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exiled Letter — a lipogram word game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">👑 The Exiled Letter</div>
+    <button id="muteBtn" class="ghost-btn" type="button">♪ Sound: On</button>
+  </header>
+
+  <!-- START -->
+  <section id="screen-start" class="screen">
+    <h1 class="game-title">THE EXILED<br>LETTER</h1>
+    <p class="tagline">One letter is banished each round. Every word you make must live without it.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each round one letter is <strong>EXILED</strong> — any word containing it is refused.</li>
+        <li>Type a word of 3+ letters from the dictionary, press <strong>Enter</strong> to bank it; longer words and rarer letters score more.</li>
+        <li>Streaks raise your score multiplier; every 5-word streak adds <strong>+4 seconds</strong>.</li>
+        <li>Three rounds — <strong>E</strong> is exiled first, then <strong>A</strong>, then <strong>S</strong> — and the clock shrinks each round.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> Type letters on your keyboard or click the letter tiles · <strong>Backspace</strong> deletes · <strong>Enter</strong> banks the word · <strong>Esc</strong> clears</p>
+    </div>
+    <button id="startBtn" class="big-btn" type="button">▶ Start the Court</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box">Score<br><strong id="hudScore">0</strong></div>
+      <div class="hud-box">Round<br><strong id="hudRound">1 / 3</strong></div>
+      <div class="hud-box">Streak<br><strong id="hudStreak">🔥 0 · ×1</strong></div>
+      <div class="hud-box exiled-box">Exiled<br><span id="hudExiled" class="exiled-letter">E</span></div>
+    </div>
+    <div class="timer-row">
+      <div class="timer-bar"><div id="timerFill"></div></div>
+      <div id="timerText" class="timer-text">60s</div>
+    </div>
+    <div class="play-main">
+      <div class="play-left">
+        <div class="exiled-tile-wrap">
+          <div id="exiledTile" class="exiled-tile">E</div>
+          <div class="exiled-label">EXILED</div>
+        </div>
+        <div id="buffer" class="buffer">&nbsp;</div>
+        <div id="feedback" class="feedback">Make a word without the exiled letter.</div>
+        <div id="tiles" class="tiles"></div>
+      </div>
+      <aside class="hoard">
+        <h3>Word Hoard</h3>
+        <ul id="hoardList"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ROUND END -->
+  <section id="screen-round" class="screen hidden">
+    <h2 class="screen-title" id="roundTitle">Round 1 Complete</h2>
+    <div class="stat-grid">
+      <div class="stat-box">Round Score<br><strong id="roundScore">0</strong></div>
+      <div class="stat-box">Words Banked<br><strong id="roundCount">0</strong></div>
+      <div class="stat-box">Best Word<br><strong id="roundBest">—</strong></div>
+    </div>
+    <div class="gotaway">
+      <h3>Words that got away</h3>
+      <p class="gotaway-sub">High-value legal words you missed this round:</p>
+      <ul id="gotawayList"></ul>
+    </div>
+    <button id="nextRoundBtn" class="big-btn" type="button">Next Round →</button>
+  </section>
+
+  <!-- GAME END -->
+  <section id="screen-end" class="screen hidden">
+    <h2 class="screen-title">The Court Adjourns</h2>
+    <div class="final-score">Total Score<br><strong id="finalScore">0</strong></div>
+    <div class="court-title" id="courtTitle">Court Scribe</div>
+    <div class="recap">
+      <h3>Per-round recap</h3>
+      <ul id="recapList"></ul>
+    </div>
+    <button id="againBtn" class="big-btn" type="button">↻ Play Again</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
